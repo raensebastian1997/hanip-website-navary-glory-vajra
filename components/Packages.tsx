@@ -79,11 +79,17 @@ export function Packages({
                   </span>
                 </div>
 
-                <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+                <div
+                  className={
+                    items.length === 1
+                      ? 'grid grid-cols-[minmax(0,26rem)] justify-center gap-6'
+                      : 'grid gap-6 sm:grid-cols-2 xl:grid-cols-4'
+                  }
+                >
                   {items.map((item) => (
                     <article
                       key={item.id}
-                      className={`relative flex flex-col rounded-3xl border bg-white p-6 ${
+                      className={`relative flex flex-col rounded-3xl border bg-white ${item.price ? 'p-6' : 'p-8'} ${
                         item.highlighted
                           ? 'border-brand-600 shadow-card ring-4 ring-accent-500/15'
                           : 'border-ink/10 shadow-sm'
@@ -99,33 +105,48 @@ export function Packages({
                         {item.name}
                       </h4>
 
-                      <div className="mt-4 border-b border-ink/10 pb-5">
-                        <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ink/70">
-                          {item.priceNote}
-                        </p>
-                        <p className="mt-1 font-display text-3xl font-extrabold text-brand-600">
-                          {item.price}
-                        </p>
-                      </div>
+                      {item.price ? (
+                        <div className="mt-4 border-b border-ink/10 pb-5">
+                          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ink/70">
+                            {item.priceNote}
+                          </p>
+                          <p className="mt-1 font-display text-3xl font-extrabold text-brand-600">
+                            {item.price}
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="mt-4 border-b border-ink/10" />
+                      )}
 
-                      <ul className="mt-5 flex-1 space-y-3">
-                        {item.features.map((feature) => (
-                          <li key={feature} className="flex items-start gap-2.5">
-                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-700">
-                              <CheckIcon className="h-3 w-3" />
-                            </span>
-                            <span className="text-sm leading-6 text-ink/75">
-                              {feature}
-                            </span>
-                          </li>
-                        ))}
+                      <ul className={`flex-1 ${item.price ? 'mt-5 space-y-3' : 'mt-8 space-y-7'}`}>
+                        {item.features.map((feature) => {
+                          const splitAt = item.price ? -1 : feature.lastIndexOf(': ');
+                          const label = splitAt > 0 ? feature.slice(0, splitAt) : feature;
+                          const featurePrice = splitAt > 0 ? feature.slice(splitAt + 2) : '';
+
+                          return (
+                            <li key={feature} className="flex items-start gap-2.5">
+                              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent-700">
+                                <CheckIcon className="h-3 w-3" />
+                              </span>
+                              <span className="text-sm leading-6 text-ink/75">
+                                {label}
+                                {featurePrice ? (
+                                  <span className="block font-display text-lg font-extrabold text-brand-600">
+                                    {featurePrice}
+                                  </span>
+                                ) : null}
+                              </span>
+                            </li>
+                          );
+                        })}
                       </ul>
 
                       <a
                         href={item.whatsappLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`btn mt-6 w-full ${
+                        className={`btn w-full ${item.price ? 'mt-6' : 'mt-10'} ${
                           item.highlighted ? 'btn-primary' : 'btn-outline-dark'
                         }`}
                       >

@@ -199,9 +199,6 @@ export function Hero(): ReactElement {
 
             {activeSlide?.price && (
               <div className="mt-7 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-2xl border border-white/15 bg-brand-950/45 px-5 py-4 backdrop-blur">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/65">
-                  Mulai dari
-                </span>
                 <span className="font-display text-3xl font-extrabold text-accent-300">
                   {activeSlide.price}
                 </span>
